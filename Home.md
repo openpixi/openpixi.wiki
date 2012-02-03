@@ -4,4 +4,4 @@ We want to create an open source Particle-in-Cell (PIC) simulator using Java.
 
 We are just starting, so please be patient :-) 
 
-[Plan](Plan)
+* [[Plan]]
