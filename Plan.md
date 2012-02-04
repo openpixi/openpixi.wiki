@@ -6,3 +6,15 @@ This is our general plan:
 * Solve Maxwell's equations.
 * Act resulting force on particles.
 
+Suggested class structure
+-------------------------
+This is a suggestion for separating the code into logical units:
+
+    org.openpixi.math
+                     .vector2d  // contains classes Vector, Matrix, ...
+                     .vector3d
+                     .fft
+    org.openpixi.physics
+                        .pic2d  // contains classes Particle, ...
+                        .pic3d
+    org.openpixi.ui    // user interface
