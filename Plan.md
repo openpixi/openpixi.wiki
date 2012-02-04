@@ -18,3 +18,17 @@ This is a suggestion for separating the code into logical units:
                         .pic2d  // contains classes Particle, ...
                         .pic3d
     org.openpixi.ui    // user interface
+
+### Classes
+
+    class Vector {
+        double x, y, z;  // coordinates
+    }
+
+    class Particle {
+        Vector x;  // position
+        Vector v;  // velocity
+        Vector a;  // acceleration (necessary?)
+        double q;  // charge
+        double m;  // mass
+    }
