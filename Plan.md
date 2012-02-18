@@ -19,62 +19,29 @@ This is a suggestion for separating the code into logical units:
                         .pic3d
     org.openpixi.ui    // user interface
 
-### Classes
-#### Option 1
-This is a possible structure for particles:
 
-    class Vector {
-        double x, y, z;  // coordinates
-    }
+All calculations should be made in the physics and math packages. Therefore these packages must contain all initial conditions as well as a main() method for autonomous execution without the ui. To keep a consistend detachmend of these two components I suggest to make the constructor of the Particle class package visible by removing the public switch.
 
-    class Particle {
-        Vector x;  // position
-        Vector v;  // velocity
-        Vector a;  // acceleration (necessary?)
-        double q;  // charge
-        double m;  // mass
-    }
+In the following possible classes and their interconnections are discussed, the expression "package.Class [args]" means that the constructor of this class recieves the arguments args.
 
-#### Option 2
-Maybe it is better to get rid of a separate Vector class, and have a flat hierarchy.
-Also, float may be good enough for our purposes, and uses less memory and may be faster.
+physics.Particle [mass, charge, position, momentum]  contains methods getPosition(), getMomentum(), setPosition(position), setMomentum(momentum)
 
-    class Particle {
-        float x, y, z;  // position
-        float vx, vy, vz;  // velocity
-        float ax, ay, az;  // acceleration (necessary?)
-        float q;  // charge
-        float m;  // mass
-    }
+physics.Field contains methods getField([position]), setField(strength, direction, [position])
 
-#### Option 3
-Still for each Particle we need to store an object, which
-[may be expensive](http://stackoverflow.com/questions/258120/what-is-the-memory-consumption-of-an-object-in-java).
-One could have most particles in memory if they are stored in a single array:
+Later to be expanded with constructors for E, B and other fields. Since we are dealing with constant homogenious fields we can omit the Position argument, but it can later be used by the PIC.
 
-    class ParticleType {
-        float[] p;  // all particle data of same type (see below)
-        float q;  // charge
-        float m;  // mass
-    }
+physics.Force contains methods getForce(particle, field)
 
-p contains all positions, velocities, and accelerations for a particle type (e.g. electrons or positrons) in a single array. 
+This should be a UTILITY CLASS and therefore contain a private constructor. May also be unnecessary because it would only be used by math.NI and cause unnecessary method calls. It can be written into each NI method but that leads to code duplication.
 
-    float[] p;   // all particle data of same type
-        // p[0] = particle 1, x
-        // p[1] = particle 1, y
-        // p[2] = particle 1, z
-        // p[3] = particle 1, vx
-        // p[4] = particle 1, vy
-        // p[5] = particle 1, vz
-        // p[6] = particle 1, ax
-        // p[7] = particle 1, ay
-        // p[8] = particle 1, az
-        // p[9] = particle 2, x
-        // p[10] = particle 2, y
-        // p[11] = particle 2, z
-        // ...
+math.NI contains methods Euler(particle, field), RungeKutta(particle, field)...
 
-Disadvantage: Code is more complicated to read and to maintain.
+UTILITY CLASS for Numerical Integration
 
-Probably Option 2 is the best compromise?
+math.NI.Euler(particle, field, step) uses (instance of)Particle.get/setPosition and getForce(particle, field), should also contain collisions with walls. Basically the physics.Particle2d.algorithm() method.
+
+physics.Simulation()
+
+Main class that starts the simulation, i.e. creates an Array of Particles at random positions and calls math.NI.Euler() for each particle. Should also contain all a methods to interact with ui.
+
+The strict separation between the Simulation, the Euler and the UI classes will hopefully make it easier to implement Threads in the future as well as lead to a
