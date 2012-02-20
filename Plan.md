@@ -1,10 +1,29 @@
 This is our general plan:
 
-* Create a Java client that can display a number of points. **DONE**
-* Add velocity and acceleration. Test with simple acceleration example. **DONE**
-* Calculate current and charge density.
-* Solve Maxwell's equations.
+* User interface
+ * Create a Java client that can display a number of points. **DONE**
+ * User interface with buttons and sliders **DONE**
+ * [Web applet](http://www.openpixi.org) and application **DONE**
+* Particles
+ * Add velocity and acceleration. Test with simple acceleration example. **DONE**
+ * Add constant gravity, electric, and magnetic field **DONE**
+ * Add boundary **DONE**
+* Fields
+ * Calculate current and charge density on a grid from particles.
+ * Display current on a grid using lines or arrows
+ * Display electric or magnetic field on a grid using lines or arrows
+ * Implement FFT
+ * Solve Maxwell's equations.
 * Act resulting force on particles.
+* Outlook
+ * Periodic boundary conditions
+ * 3D version
+ * Relativistic version
+ * Implement Particle collisions
+ * Live graphs, like energy plot or velocity distribution
+ * Compare different numerical integrators
+ * Test project
+ * Run from command line without GUI (file format for input/output?)
 
 Suggested class structure
 -------------------------
@@ -20,6 +39,8 @@ This is a suggestion for separating the code into logical units:
     org.openpixi.ui    // user interface
 
 
+Suggestions for further implementation
+--------------------------------------
 All calculations should be made in the physics and math packages. Therefore these packages must contain all initial conditions as well as a main() method for autonomous execution without the ui. To keep a consistend detachmend of these two components I suggest to make the constructor of the Particle class package visible by removing the public switch.
 
 In the following possible classes and their interconnections are discussed, the expression "package.Class [args]" means that the constructor of this class recieves the arguments args.
@@ -45,3 +66,4 @@ physics.Simulation()
 Main class that starts the simulation, i.e. creates an Array of Particles at random positions and calls math.NI.Euler() for each particle. Should also contain all a methods to interact with ui.
 
 The strict separation between the Simulation, the Euler and the UI classes will hopefully make it easier to implement Threads in the future as well as lead to a
+
