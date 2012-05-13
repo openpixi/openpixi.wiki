@@ -9,6 +9,21 @@ To contribute to OpenPixi,
 ## Instructions for SmartGit
 Instructions for the [SmartGit client](http://www.syntevo.com/smartgit).
 
+### Set up a local repository to point to your private fork
+1. Create a fork (ONLY do the first step: ["First: Fork a repo"](http://help.github.com/fork-a-repo/). Don't do the other steps!)
+2. In SmartGit, select "clone existing repository".
+3. The repository URL is your private fork, e.g. "git@github.com:github_user_name/openpixi.git".
+4. Select a suitable local directory and open in new project; then wait for initial clone.
+5. Open menu > remote > manage remotes.
+6. Add a new remote with name "upstream" which points to the official openpixi repository "https://github.com/openpixi/openpixi.git".
+6. Pull the changes by pressing the "Pull" button. Select remote repository "upstream". Pull.
+7. Now use menu > Branch > Branch Manager.
+8. Click on "upstream/master" in the list of grey entries at the bottom of the list. 
+9. Select "Switch to..", create local branch "upstream", and keep checkbox "track remote branch".
+10. Switch to "master".
+
+Now you have "master" that points to your private fork, and "upstream" that points to the official openpixi repository.
+
 ### Modify your existing local repository to point to your private fork
 If you have already checked out the openpixi repository before creating a fork, you can modify your existing checkout so that the new "master" branch points to your fork, and the "upstream" branch points to the official openpixi fork.
 
