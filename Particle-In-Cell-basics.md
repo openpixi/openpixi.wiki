@@ -23,7 +23,7 @@ One can interpolate the particle movement in a way so that the [equation of cunt
 
 An other method would be to calculate the currents in a non conserving way but substract the "unphysical" part of the electric from the calculated one. To determine the "unphysical" part one has to solve the poisson equation at each timestep and therefore determine the "electrostatic" (the rotation free) part of the electric field. Further details on this can be found [here](http://www.aps.anl.gov/News/Meetings/Beams_and_Applications_Seminars/2007/Hesthaven_20070122_slide.pdf). There one can also find information on the "Hyperbolic cleaning" method.
 
-Except of the charge conserving algorithm there is an other method in the code called "cloud cn cell", this method calculates the currents based on the current (either v(t) or v(t+dt/2)) velocity of the particle. This quantity is then weighted to the four surrounding grid points depending on the distance of the particle to each point.
+Except of the charge conserving algorithm there is an other method in the code called "cloud in cell", this method calculates the currents based on the current (either v(t) or v(t+dt/2)) velocity of the particle. This quantity is then weighted to the four surrounding grid points depending on the distance of the particle to each point.
 
 ###Field solver
 This component must be implemented according to the [FDTD method](https://en.wikipedia.org/wiki/Finite_difference_time_domain). Currently this component is not completely finished because the E and B fields are calculated at the same time and not in a leapfrog fashion.
@@ -34,4 +34,4 @@ Here it is important that the same form factor is used as in the other interpola
 ###Further notes
 We use the [central difference method](https://en.wikipedia.org/wiki/Finite_difference#Higher-order_differences) throughout all calculations.
 
-At the moment the boundary conditions are "hardcoded" in each component, to be able to swich between different boundary conditions darastic changes some parts of the code will be needed.
+At the moment the boundary conditions are "hardcoded" in each component, to be able to swich between different boundary conditions drastic changes to some parts of the code will be needed.
