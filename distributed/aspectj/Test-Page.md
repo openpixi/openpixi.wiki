@@ -1,1 +1,1 @@
-Some random paragraph with picture [[timeOfSharing.png|frame|alt=Time of sharing|height=20|width=10]]
+Some random paragraph with picture [[timeOfSharing.png|frame|alt="Time of sharing"|height=50px]]
