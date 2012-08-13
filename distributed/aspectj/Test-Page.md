@@ -1,3 +1,3 @@
 ## H2
 
-Some random paragraph with picture [[timeOfSharing.png|width=460px|height=540px|align=center]]
+Some random paragraph with picture ![alt text](/distributed/aspectj/timeOfSharing.png "Title is optional")
