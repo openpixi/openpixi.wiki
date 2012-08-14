@@ -5,7 +5,8 @@ This user manual is intended for a more experienced user who wants to build the 
 - [How do I test the distributed version?](#test)
 
 
-## <a name=compile>How do I compile the distributed version?</a>
+## How do I compile the distributed version?
+<a name=compile/>
 
 First of all, you need to **install IBIS framework** which is used for the communication. The IBIS framework is available at the [download page](http://github.com/openpixi/openpixi/downloads) of openpixi project. To install IBIS unzip the downloaded package and run the following command from the same directory where `ipl-2.3-standalone.jar` is.
 
@@ -21,7 +22,8 @@ To use the distributed profile from **command line** run
 
 To use the distributed profile from **eclipse** go to `Project -> Properties -> Maven` and into the field `Active Maven Profiles` write distributed. Afterwards, eclipse will automatically compile the sources of the distributed version.
 
-## <a name="run">How do I run the distributed version?</a>
+## How do I run the distributed version?
+<a name="run"/>
 
 To run the distributed version of pixi one has to first **start IBIS IPL server**. It can be easily done by running the `ipl-server` server script which is located in the script directory - `openpixi/pixi/scripts`. (The ipl server utility allows the different calculating nodes to get to know about each other.)
 
@@ -72,7 +74,8 @@ For example, running `vsc-run 2 3` would start 6 pixi processes, 3 on each of th
 
 TODO: where do I see the results?
 
-## <a name="test">How do I test the distributed version?</a>
+## How do I test the distributed version?
+<a name="test"/>
 
 All the tests of the distributed simulation compare the results with the non distributed simulation. There are two possible ways how to run the tests
 
@@ -81,7 +84,6 @@ All the tests of the distributed simulation compare the results with the non dis
 1. Run the class `org.openpixi.pixi.distributed.ComplexDistSimTest` without any parameters which will run the distributed simulation utilizing threads. The advantage of this test is that you can run it comfortably from your IDE. (You are not expected to start the ipl server, it will be started automatically by the test.)
 
 The above tests test the distributed version under various different settings. If you would like to test the application under your specific settings, you can modify the settings specified in class `org.openpixi.pixi.distributed.ComplexDistSimTest` and afterwards run it.
-
 
 
 
