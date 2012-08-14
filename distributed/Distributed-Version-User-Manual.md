@@ -4,9 +4,7 @@ This user manual is intended for a more experienced user who wants to build the 
 - [How do I run the distributed version?](#run)
 - [How do I test the distributed version?](#test)
 
-
 ## <a name="compile"/> How do I compile the distributed version? 
-
 
 First of all, you need to **install IBIS framework** which is used for the communication. The IBIS framework is available at the [download page](http://github.com/openpixi/openpixi/downloads) of openpixi project. To install IBIS unzip the downloaded package and run the following command from the same directory where `ipl-2.3-standalone.jar` is.
 
@@ -14,7 +12,7 @@ First of all, you need to **install IBIS framework** which is used for the commu
 
 If you are developing under eclipse you might have some **errors in the pom file** which **needs to be resolved** first. If you are experiencing errors concerning build-helper-maven-plugin (the full message of the error is: "Plugin execution not covered by lifecycle configuration: org.codehaus.mojo:build-helper-maven-plugin"), you need to click on the error marker in the left pane which will offer you to install "m2e connector for build-helper-maven-plugin".
 
-By default the compilation of the distributed version is turned of in the pom file. The distributed version is only compiled under **maven profile distributed**. More about maven profiles can be found on the site of [maven project](http://maven.apache.org/guides/introduction/introduction-to-profiles.html).
+By default the compilation of the distributed version is turned off in the pom file. The distributed version is only compiled under **maven profile distributed**. More about maven profiles can be found on the site of [maven project](http://maven.apache.org/guides/introduction/introduction-to-profiles.html).
 
 To use the distributed profile from **command line** run
 
@@ -75,7 +73,6 @@ For example, running `vsc-run 2 3` would start 6 pixi processes, 3 on each of th
 TODO: where do I see the results?
 
 ## <a name="test"/> How do I test the distributed version?
-
 
 All the tests of the distributed simulation compare the results with the non distributed simulation. There are two possible ways how to run the tests
 
