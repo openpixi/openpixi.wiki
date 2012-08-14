@@ -1,4 +1,4 @@
-This user manual is intended for a more experienced user who wants to build the distributed version of openpixi from sources. A basic knowledge or willingness to learn maven is of a great advantage. A short overview of the sections in this document follow.
+This user manual is intended for a more experienced user who wants to build the distributed version of openpixi from sources. A basic knowledge or willingness to learn maven is of a great advantage. A short overview of the sections in this document follows
 
 - [How do I compile the distributed version?](#compile)
 - [How do I run the distributed version?](#run)
