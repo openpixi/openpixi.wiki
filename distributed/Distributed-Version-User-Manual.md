@@ -5,7 +5,7 @@ This user manual is intended for a more experienced user who wants to build the 
 - [How do I test the distributed version?](#test)
 
 
-## <a name=compile/> How do I compile the distributed version?
+## <a name="compile"/> How do I compile the distributed version? 
 
 
 First of all, you need to **install IBIS framework** which is used for the communication. The IBIS framework is available at the [download page](http://github.com/openpixi/openpixi/downloads) of openpixi project. To install IBIS unzip the downloaded package and run the following command from the same directory where `ipl-2.3-standalone.jar` is.
@@ -84,5 +84,4 @@ All the tests of the distributed simulation compare the results with the non dis
 1. Run the class `org.openpixi.pixi.distributed.ComplexDistSimTest` without any parameters which will run the distributed simulation utilizing threads. The advantage of this test is that you can run it comfortably from your IDE. (You are not expected to start the ipl server, it will be started automatically by the test.)
 
 The above tests test the distributed version under various different settings. If you would like to test the application under your specific settings, you can modify the settings specified in class `org.openpixi.pixi.distributed.ComplexDistSimTest` and afterwards run it.
-
 
