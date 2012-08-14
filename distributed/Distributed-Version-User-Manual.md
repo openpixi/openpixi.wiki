@@ -23,7 +23,7 @@ To use the distributed profile from **eclipse** go to `Project -> Properties -> 
 ## <a name="run"/> How do I run the distributed version?
 
 
-To run the distributed version of pixi one has to first **start IBIS IPL server**. It can be easily done by running the `ipl-server` server script which is located in the script directory - `openpixi/pixi/scripts`. (The ipl server utility allows the different calculating nodes to get to know about each other.)
+To run the distributed version of pixi one has to first **start IBIS IPL server**. It can be easily done by running the `ipl-server` script which is located in the script directory - `openpixi/pixi/scripts`. (The ipl server utility allows the different calculating nodes to get to know about each other.)
 
 After the ipl server is running, one needs to start pixi either in several terminals on one computer or on a cluster with several computers. To run distributed pixi one needs to use the following command
 	
