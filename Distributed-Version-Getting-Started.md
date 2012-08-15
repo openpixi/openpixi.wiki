@@ -1,8 +1,10 @@
-This user manual is intended for a more experienced user who wants to build the distributed version of openpixi from sources. A basic knowledge or willingness to learn maven is of a great advantage. A short overview of the sections in this document follows
+This manual is intended for a more experienced user who wants to build the distributed version of openpixi from sources. A basic knowledge or willingness to learn maven is of a great advantage. A short overview of the sections in this document follows
 
 - [How do I compile the distributed version?](#compile)
 - [How do I run the distributed version?](#run)
 - [How do I test the distributed version?](#test)
+- [How do I profile the distributed version?](#profile)(TODO)
+- [How do I trace particle movement?](#debug)(TODO)
 
 ## <a name="compile"/> How do I compile the distributed version? 
 
@@ -82,3 +84,10 @@ All the tests of the distributed simulation compare the results with the non dis
 
 The above tests test the distributed version under various different settings. If you would like to test the application under your specific settings, you can modify the settings specified in class `org.openpixi.pixi.distributed.ComplexDistSimTest` and afterwards run it.
 
+## <a name="profile"/> How do I profile the distributed version?
+
+You can profile (collect time measurements) of the distributed version similarly as in the [non distributed version](http://github.com/openpixi/openpixi/wiki/Getting-Started#profile). The only difference is that at the end of the simulation you get the measurements 	from class `DistributedProfileInfo` which adds times specific for the distributed version such as network waiting times. The measurements are automatically displayed if you run the class `MainProfile`.
+
+## <a name="debug"/> How do I trace particle movement?
+
+Similarly, as with the [non distributed version](http://github.com/openpixi/openpixi/wiki/Getting-Started#debug) you can get useful particle movement information by compiling the application with "aspectj-debug" profile. The distributed version adds information about particles which are exchanged among neighboring nodes.
