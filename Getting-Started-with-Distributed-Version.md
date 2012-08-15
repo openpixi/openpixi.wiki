@@ -64,7 +64,7 @@ First of all, you will need to set maven and java home variables in your .bashrc
 
 For the variables to take effect you have to logout and login again.
 
-Secondly, one has to download pixi through `git clone git://github.com/openpixi/openpixi.git` and compile it in the command line.
+Secondly, one has to download pixi through `git clone git://github.com/openpixi/openpixi.git` and compile it in the command line (for example with the script `compile`).
 
 Finally, to run the application on the VSC cluster you have to first start the `ipl-server` script and afterwards run
 
