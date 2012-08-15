@@ -10,7 +10,7 @@ TODO:
 - What is the vision and scope of OpenPixi? (ie. what do we want to achieve and what do we not want to achieve)  
 -->
 
-- [[Particle-In-Cell basics]]
+- [[Particle-In-Cell (physics basics)]]
 - [[Getting Started]] 
 - [[Getting Started with Distributed Version]]
 - [[AspectJ in OpenPixi]]
