@@ -1,4 +1,8 @@
-Welcome to OpenPixi wiki! OpenPixi is an open source Particle-in-Cell (PIC) simulation software. We are just starting, so please be patient :-) A list with topics covered in this wiki follows.
+Welcome to OpenPixi wiki! 
+
+OpenPixi is an open source Particle-in-Cell (PIC) simulation software. 
+
+We are just starting, so please be patient :-)
 
 <!--
 TODO:
