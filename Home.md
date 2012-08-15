@@ -7,5 +7,6 @@ TODO:
 -->
 
 * [[Plan]] (little outdated)
-* [[Developer|alt=Hehe]]
+* [[Developer]]
 * [[Particle-In-Cell basics]]
+* [[Getting Started with Distributed Version#test]]
