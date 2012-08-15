@@ -1,9 +1,11 @@
-Welcome to the openpixi wiki!
+Welcome to OpenPixi wiki! OpenPixi is an open source Particle-in-Cell (PIC) simulation software. We are just starting, so please be patient :-) A list with topics covered in this wiki follows.
 
-We want to create an open source Particle-in-Cell (PIC) simulator using Java.
+<!--
+TODO:
+- How is OpenPixi different from existing PIC projects?
+- What is the vision and scope of OpenPixi? (ie. what do we want to achieve and what do we not want to achieve)  
+-->
 
-We are just starting, so please be patient :-) 
-
-* [[Plan]]
-* [[Developer]]
+* [[Plan]] (little outdated)
+* [[Developer|alt=Hehe]]
 * [[Particle-In-Cell basics]]

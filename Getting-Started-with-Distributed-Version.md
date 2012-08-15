@@ -7,9 +7,9 @@ This manual is intended for a more experienced user who wants to build the distr
 - [How do I profile the distributed version?](#profile)
 - [How do I trace the particle movement?](#debug)
 
-## <a name="restrictions"> Restrictions
+## <a name="restrictions"/> Restrictions
 
-Currently, there are few restrictions to the distributed version; namely, the number of grid cells in x and y direction as well as the number of nodes among which the computation is distributed have to be **powers of two**.
+Currently, there are few restrictions to the distributed version; namely, the **number of grid cells in x and y direction** as well as the **number of nodes** among which the computation is distributed **have to be powers of two**.
 
 ## <a name="compile"/> How do I compile the distributed version? 
 
