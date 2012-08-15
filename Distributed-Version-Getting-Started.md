@@ -86,8 +86,8 @@ The above tests test the distributed version under various different settings. I
 
 ## <a name="profile"/> How do I profile the distributed version?
 
-You can profile (collect time measurements) of the distributed version similarly as in the [non distributed version](http://github.com/openpixi/openpixi/wiki/Getting-Started#profile). The only difference is that at the end of the simulation you get the measurements 	from class `DistributedProfileInfo` which adds times specific for the distributed version such as network waiting times. The measurements are automatically displayed if you run the class `MainProfile`.
+You can profile (collect time measurements) of the distributed version similarly as in the [non distributed version](http://github.com/openpixi/openpixi/wiki/Getting-Started#wiki-profile). The only difference is that at the end of the simulation you get the measurements 	from class `DistributedProfileInfo` which adds times specific for the distributed version such as network waiting times. The measurements are automatically displayed if you run the class `MainProfile`.
 
 ## <a name="debug"/> How do I trace particle movement?
 
-Similarly, as with the [non distributed version](http://github.com/openpixi/openpixi/wiki/Getting-Started#debug) you can get useful particle movement information by compiling the application with "aspectj-debug" profile. The distributed version adds information about particles which are exchanged among neighboring nodes.
+Similarly, as with the [non distributed version](http://github.com/openpixi/openpixi/wiki/Getting-Started#wiki-debug) you can get useful particle movement information by compiling the application with "aspectj-debug" profile. The distributed version adds information about particles which are exchanged among neighboring nodes.
