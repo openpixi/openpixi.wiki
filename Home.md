@@ -6,7 +6,11 @@ TODO:
 - What is the vision and scope of OpenPixi? (ie. what do we want to achieve and what do we not want to achieve)  
 -->
 
-* [[Plan]] (little outdated)
-* [[Developer]]
-* [[Particle-In-Cell basics]]
-* [[Getting Started with Distributed Version#test]]
+- [[Particle-In-Cell basics]]
+- [[Getting Started]] 
+- [[Getting Started with Distributed Version]]
+- [[AspectJ in OpenPixi]]
+- [[Design]]
+- [[Distributed Version Design]]
+- [[Future Improvements]]
+- [[Plan]] (little outdated)
