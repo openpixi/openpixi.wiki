@@ -1,10 +1,15 @@
-This manual is intended for a more experienced user who wants to build the distributed version of openpixi from sources. A basic knowledge or willingness to learn maven is of a great advantage. A short overview of the sections in this document follows
+This manual is intended for a more experienced user who wants to build the distributed version of OpenPixi from sources. A basic knowledge or willingness to learn maven is of a great advantage. A short overview of the sections in this document follows
 
+- [Restrictions](#restrictions)
 - [How do I compile the distributed version?](#compile)
 - [How do I run the distributed version?](#run)
 - [How do I test the distributed version?](#test)
-- [How do I profile the distributed version?](#profile)(TODO)
-- [How do I trace particle movement?](#debug)(TODO)
+- [How do I profile the distributed version?](#profile)
+- [How do I trace the particle movement?](#debug)
+
+## <a name="restrictions"> Restrictions
+
+Currently, there are few restrictions to the distributed version; namely, the number of grid cells in x and y direction as well as the number of nodes among which the computation is distributed have to be **powers of two**.
 
 ## <a name="compile"/> How do I compile the distributed version? 
 
@@ -70,9 +75,17 @@ from `openpixi/pixi` directory where
 - `numOfHosts` is the number of computers you would like to use
 - `numOfProcesses` is the number of processes you would like to start on each node
 
-For example, running `vsc-run 2 3` would start 6 pixi processes, 3 on each of the 2 host computers.
+Following the restrictions at the [beginning](#restrictions) the `numOfHosts * numOfProcesses` has to be power of two.
 
-TODO: where do I see the results?
+For example, running `vsc-run 2 4` would start 8 pixi processes, 4 on each of the 2 host computers.
+
+The results are collected in files named `out.JOB_ID.HOSTNAME.PROCESS` where
+
+- `JOB_ID` is id of our job assigned to us by VSC
+- `HOSTNAME` is the name of the computer on which the calculation took place
+- `PROCESS` distinguishes among the multiple processes we started at one computer
+
+If you want to run OpenPixi on a different cluster than VSC 1, you most probably need to slightly modify the variables used in scripts `vsc-run` and `vsc-distribute` to match the set up of the cluster in question (this also applies when you are only changing to VSC 2).
 
 ## <a name="test"/> How do I test the distributed version?
 
@@ -88,6 +101,6 @@ The above tests test the distributed version under various different settings. I
 
 You can profile (collect time measurements) of the distributed version similarly as in the [non distributed version](http://github.com/openpixi/openpixi/wiki/Getting-Started#wiki-profile). The only difference is that at the end of the simulation you get the measurements 	from class `DistributedProfileInfo` which adds times specific for the distributed version such as network waiting times. The measurements are automatically displayed if you run the class `MainProfile`.
 
-## <a name="debug"/> How do I trace particle movement?
+## <a name="debug"/> How do I trace the particle movement?
 
 Similarly, as with the [non distributed version](http://github.com/openpixi/openpixi/wiki/Getting-Started#wiki-debug) you can get useful particle movement information by compiling the application with "aspectj-debug" profile. The distributed version adds information about particles which are exchanged among neighboring nodes.

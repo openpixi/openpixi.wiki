@@ -3,7 +3,7 @@ This manual offers information for the new comers to OpenPixi project. It consis
 - [How do I run OpenPixi?](#run)
 - [How do I contribute to OpenPixi?](#contribute)
 - [How do I profile OpenPixi?](#profile)
-- [How do I trace particle movement?](#debug)
+- [How do I trace the particle movement?](#debug)
 
 ## <a name="run"/> How do I run OpenPixi?
 
@@ -75,14 +75,14 @@ If you want to take a look at other people's private forks, just create a new re
 
 ## <a name="profile"/> How do I profile OpenPixi?
 
-Since the fast performance of OpenPixi is of great interest to us, it is often desirable to measure the time of the simulation. For collecting the time measurements we use the aspectj framework. The great advantage of aspectj is that it enables us to collect the time measurements only when we really ask for them. To find out more about aspectj see our [aspectj page]		.
+Since the fast performance of OpenPixi is of great interest to us, it is often desirable to measure the time of the simulation. For collecting the time measurements we use the aspectj framework. The great advantage of aspectj is that it enables us to collect the time measurements only when we really ask for them. To find out more about aspectj see our [aspectj page]	(http://github.com/openpixi/openpixi/wiki/AspectJ).
 
-If you want to see some time measurements, you have to first **compile** the application **with maven profile called "aspectj-profile"**. While this is straight forward when doing so on the command line (`mvn compile -P aspectj-profile`), it is much more complicated when trying to do so from your IDE (ie. eclipse). To compile the application with "aspectj-profile" from eclipse see our [aspectj page](http://github.com/openpixi/openpixi/wiki/Aspectj).
+If you want to see some time measurements, you have to first **compile** the application **with maven profile called "aspectj-profile"**. While this is straight forward when doing so on the command line (`mvn compile -P aspectj-profile`), it is much more complicated when trying to do so from your IDE (ie. eclipse). To compile the application with "aspectj-profile" from eclipse see our [aspectj page](http://github.com/openpixi/openpixi/wiki/AspectJ#wiki-compile-eclipse).
 
 Once you managed to compile the application with aspectj-profile profile you can get the time measurements from the class `ProfileInfo`. For instance, if you run the class `MainBatch`, the time measurements are automatically displayed at the end of the simulation.
 
-## <a name="debug"/> How do I trace particle movement?
+## <a name="debug"/> How do I trace the particle movement?
 
 If you are developing a piece of code which relies heavily on positions and movement of particles, you can use the built in support for tracing particle movement. With this support you can see how the particle moved in each time step. Additionally, you are also notified if the particle is getting too fast covering distances larger than one cell or even larger than the simulation area itself.
 
-To enable the support for tracing particle movement you have to compile the application with maven profile "aspectj-debug". To see how to enable this profile see our [aspectj page](http://github.com/openpixi/openpixi/wiki/Aspectj).
+To enable the support for tracing particle movement you have to compile the application with maven profile "aspectj-debug". To see how to enable this profile see our [aspectj page](http://github.com/openpixi/openpixi/wiki/AspectJ#wiki-compile-eclipse).
