@@ -16,5 +16,4 @@ TODO:
 - [[AspectJ in OpenPixi]]
 - [[Design]]
 - [[Distributed Version Design]]
-- [[Future Improvements]]
-- [[Plan]] (little outdated)
+- [[Future Plan]]
