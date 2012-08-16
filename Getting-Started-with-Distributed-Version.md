@@ -79,8 +79,10 @@ Following the restrictions at the [beginning](#restrictions) the `numOfHosts * n
 
 For example, running `vsc-run 2 4` would start 8 pixi processes, 4 on each of the 2 host computers.
 
-The results are collected in files named `out.JOB_ID.HOSTNAME.PROCESS` where
+The results are collected in files named `out.HOSTS.PROCESSES.JOB_ID.HOSTNAME.PROCESS` where
 
+- `HOSTS` is number of used computers
+- `PROCESSES` is number of OpenPixi processes started at each computer
 - `JOB_ID` is id of our job assigned to us by VSC
 - `HOSTNAME` is the name of the computer on which the calculation took place
 - `PROCESS` distinguishes among the multiple processes we started at one computer
