@@ -59,8 +59,6 @@ There are many places in the OpenPixi application where we can take advantage of
 
 [[/images/true-parallel.png|alt=Parallel and Sequential Iterators]]
 
-Any code which needs to iterate over particles or cells can take advantage of the above iteration classes to gain a parallel implementation. The code only needs to implement the `ParticleAction` or `CellAction` interface which defines the operation the code wants to execute upon each Particle or Cell. Once that is done the code can simply call the `execute()` method of the iterator and pass the implemented action as parameter.
-
-For an easy example to see how to take and advantage of parallel iteration see `ParticleMover` class.
+Any code which needs to iterate over particles or cells can take advantage of the above iteration classes to gain a parallel implementation. The code only needs to implement the `ParticleAction` or `CellAction` interface which defines the operation the code wants to execute upon each Particle or Cell. Once that is done the code can simply call the `execute()` method of the iterator and pass the implemented action as parameter. For a specific example you can take a look at `ParticleMover` class.
 
 Since in each of the four simulation steps one can choose from different algorithms it is essential to decouple the iteration over the particles or cells from the actual algorithm.
