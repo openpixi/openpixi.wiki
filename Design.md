@@ -6,6 +6,8 @@ This page should explain the design of some less trivial parts of OpenPixi. By "
 The parts of OpenPixi which are introduced here follow 
 
 - [Simulation Area Boundaries](#boundaries)
+	- [Particle Boundaries Design] (#particle-boundaries)
+	- [Grid Boundaries Design] (#grid-boundaries)
 - [Particle and Cell Iteration (Parallelization)](#parallel)
 
 ## <a name="boundaries"/>Simulation Area Boundaries 
@@ -25,7 +27,7 @@ Currently, two types of PB and GB are supported
 	- In PB case the particles reappear at the other end of the simulation area.
 	- In GB case if we ask for a cell which is outside of the simulation area on the left side we get a cell from within the simulation area on the right side.
 
-### Particle Boundaries Design
+### <a name="particle-boundaries"/>Particle Boundaries Design
 
 A simplified design of the particle boundaries is revealed in the class diagram below
 
@@ -41,6 +43,14 @@ By splitting the area outside of the simulation area to regions we can have diff
 
 The complete class diagram which also includes the particle boundaries for the distributed version can be found [here](https://raw.github.com/wiki/openpixi/openpixi/images/true-particle-boundaries.png).
 
-### Grid Boundaries Design
+### <a name="grid-boundaries"/>Grid Boundaries Design
+
+The grid consists of a two dimensional array of cells. For the cell we have a simple class. The difference between hardwall and periodic boundary is implemented quite differently from the particle boundaries. With the grid boundaries we have a stripe of extra cells around the simulation area. These extra cells are used in field solving and in for allowing interpolation of particles which are close to the simulation area edge. The difference between hardwall and periodic boundary is in the cell references in the stripe of extra cells. 
+
+As the picture below suggests under the periodic boundaries the stripe of the extra cells actually references the cells from inside the simulation area. In the picture we show where the references of only the top extra row point.
+
+[[/images/grid-boundaries.png|alt=Periodic Grid Boundaries]]
+
+Under the hardwall boundaries the stripe of the extra cells references new cells. It is questionable whether a solution where we have different number of cells allocated is the best as the number of places where we have to take the difference explicitly into account grows.
 
 ## <a name="parallel"/>Particle and Cell Iteration (Parallelization)
