@@ -49,7 +49,7 @@ The grid consists of a two dimensional array of cells. For the cell we have a si
 
 As the picture below suggests under the periodic boundaries the stripe of the extra cells actually references the cells from inside the simulation area. In the picture we show where the references of only the top extra row point.
 
-[[/images/grid-boundaries.png|alt=Periodic Grid Boundaries]]
+[[/images/periodic-grid-boundaries.png|alt=Periodic Grid Boundaries]]
 
 Under the hardwall boundaries the stripe of the extra cells references new cells. It is questionable whether a solution where we have different number of cells allocated is the best as the number of places where we have to take the difference explicitly into account grows.
 
