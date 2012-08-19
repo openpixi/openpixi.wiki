@@ -13,11 +13,16 @@ Currently, there are few restrictions to the distributed version; namely, the **
 
 ## <a name="compile"/> How do I compile the distributed version? 
 
-First of all, you need to **install IBIS framework** which is used for the communication. The IBIS framework is available at the [download page](http://github.com/openpixi/openpixi/downloads) of openpixi project. To install IBIS unzip the downloaded package and run the following command from the same directory where `ipl-2.3-standalone.jar` is.
+First of all, you need to **install IBIS framework** which is used for the communication. The IBIS framework is available at the [download page](http://github.com/openpixi/openpixi/downloads) of openpixi project. To download and unzip the package on a Linux machine you can run the following commands from terminal
+
+	wget --no-check-certificate https://github.com/downloads/openpixi/openpixi/ipl-standalone.zip
+	unzip ipl-standalone.zip
+
+To install IBIS navigate to the same directory where `ipl-2.3-standalone.jar` is and run
 
 	mvn install:install-file -Dfile=ipl-2.3-standalone.jar -DgroupId=org.openpixi.pixi -DartifactId=ipl -Dversion=2.3 -Dpackaging=jar
 
-If you are developing under eclipse you might have some **errors in the pom file** which **needs to be resolved** first. If you are experiencing errors concerning build-helper-maven-plugin (the full message of the error is: "Plugin execution not covered by lifecycle configuration: org.codehaus.mojo:build-helper-maven-plugin"), you need to click on the error marker in the left pane which will offer you to install "m2e connector for build-helper-maven-plugin".
+If you are developing under eclipse you might have some **errors in the pom file** which **needs to be resolved** first. If you are experiencing errors concerning build-helper-maven-plugin (the full message of the error is: "Plugin execution not covered by lifecycle configuration: org.codehaus.mojo:build-helper-maven-plugin"), you need to hover over the words underlined with the red error marker and eclipse should offer you a quickfix to install "m2e connector for build-helper-maven-plugin".
 
 By default the compilation of the distributed version is turned off in the pom file. The distributed version is only compiled under **maven profile distributed**. More about maven profiles can be found on the site of [maven project](http://maven.apache.org/guides/introduction/introduction-to-profiles.html).
 
@@ -30,13 +35,13 @@ To use the distributed profile from **eclipse** go to `Project -> Properties -> 
 ## <a name="run"/> How do I run the distributed version?
 
 
-To run the distributed version of pixi one has to first **start IBIS IPL server**. It can be easily done by running the `ipl-server` script which is located in the script directory - `openpixi/pixi/scripts`. (The ipl server utility allows the different calculating nodes to get to know about each other.)
+To run the distributed version of pixi one has to first **start IBIS IPL server**. It can be easily done by running the `ipl-server` script which is located in the script directory - `openpixi/pixi/scripts`. The ipl server utility allows the different calculating nodes to get to know about each other. From time to time if there was some error in the middle of the calculation and some nodes did not disconnect from the IBIS IPL server it is safer to kill the server and restart it so that there are no hanging nodes.
 
-After the ipl server is running, one needs to start pixi either in several terminals on one computer or on a cluster with several computers. To run distributed pixi one needs to use the following command
+After the ipl server is running, one needs to start pixi either in several terminals on one computer or on a cluster with several computers. To run distributed pixi one needs to use the following command from the `openpixi/pixi` directory
 	
-	run <numOfNodes> <iplServer>
+	./scripts/run <numOfNodes> <iplServer>
 
-from the `openpixi/pixi` directory where
+where
 
 - `numOfNodes` is number of nodes taking part in the distributed calculation. (This is not necessarily the number of computers as you can easily start multiple processes on one computer. Consequently, it is the total number of distributed pixi processes.)
 - `iplServer`: address of the computer running the ipl server utility
@@ -47,7 +52,7 @@ If you would like to try the distributed version on your computer, you can do so
 
 - start three terminals and navigate to the directory `openpixi/pixi` 
 - run `ipl-server` in one of the terminals
-- in the remaining two terminals run the script `run 2 localhost`.  Alternatively, you can also run it from your IDE by running directly the main class: `org.openpixi.pixi.distributed.ui.MainProfile -numOfNodes 2 -iplServer localhost`
+- in the remaining two terminals run the script `./scripts/run 2 localhost`.  Alternatively, you can also run it from your IDE by running the main class: `org.openpixi.pixi.distributed.ui.MainProfile -numOfNodes 2 -iplServer localhost` two times.
 
 ### B) How do I run the distributed version on a VSC cluster?
 
@@ -66,11 +71,11 @@ For the variables to take effect you have to logout and login again.
 
 Secondly, one has to download pixi through `git clone git://github.com/openpixi/openpixi.git` and compile it in the command line (for example with the script `compile`).
 
-Finally, to run the application on the VSC cluster you have to first start the `ipl-server` script and afterwards run
+Finally, to run the application on the VSC cluster you have to first start the `ipl-server` script and afterwards run the following command from `openpixi/pixi` directory
 
-	vsc-run <numOfHosts> <numOfProcesses>
+	./scripts/vsc-run <numOfHosts> <numOfProcesses>
 
-from `openpixi/pixi` directory where
+where
 
 - `numOfHosts` is the number of computers you would like to use
 - `numOfProcesses` is the number of processes you would like to start on each node

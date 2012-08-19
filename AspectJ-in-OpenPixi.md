@@ -42,13 +42,20 @@ To compile OpenPixi with maven profiles which use AspectJ such as "aspectj-debug
 
 Now you can normally run any class you want but remember that the automatic build is turned off, so for any changes to take effect you need to recompile the application with your custom maven build (not with `Project -> Build Project` !!!).
 
+If you have AspectJ Development Tools Installed (AJDT) you can see a lot of errors in the AspectJ classes. To get rid of the errors you need to convert your project to AspectJ project. See the [next section](#develop-eclipse) for solution.
+
 If you would like to learn why the automatic build has to stay off read the section about [compile problems](#compile-problems).
 
 ## <a name="develop-eclipse"/> How do I develop my own aspects in Eclipse?
 
 Aspect is AspectJ's equivalent of Java's class. It simply defines some pointcuts and actions which should happen at those pointcuts. These actions are also called advices.
 
-To use AspectJ and develop your own aspects for OpenPixi in Eclipse we recommend to install AspectJ Development Tools (AJDT) which will give you syntax highlighting, auto-complete and some error checking. The disadvantage of the AJDT plugin is that it will also always compile all your aspects in the background. Consequently, you will always have particle movement tracing information displayed. To work around this we suggest to exclude the aspects from project build and use a custom maven build as explained in the [section before](#compile-eclipse).
+To use AspectJ and develop your own aspects for OpenPixi in Eclipse we recommend to install AspectJ Development Tools (AJDT) which will give you syntax highlighting, auto-complete and some error checking. After you install AJDT you might see a lot of errors in the AspectJ files (files with `.aj` ending). You need to convert your project to AspectJ project by
+
+- Right click on project root in package explorer (left panel) to invoke the context menu
+- Run `Configuration -> Convert to AspectJ project` 
+
+The disadvantage of the AJDT plugin is that it will also always compile all your aspects in the background. Consequently, you will always have particle movement tracing information displayed. To work around this we suggest to exclude the aspects from project build and use a custom maven build as explained in the [section before](#compile-eclipse).
 
 ## <a name="compile-problems"/> AspectJ compile problems in IDE
 
