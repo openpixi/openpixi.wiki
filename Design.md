@@ -20,9 +20,11 @@ Currently, two types of PB and GB are supported
 
 ### Particle Boundaries Implementation
 
-A simplified design of the particle boundaries is revealed in the class diagram below.
+A simplified design of the particle boundaries is revealed in the class diagram below
 
 [[/images/particle-boundaries.png|alt=Particle Boundaries|width=500|height=400]]
+
+The real class diagram can be found [here](/images/true-particle-boundaries.png).
 
 ### Grid Boundaries Implementation
 
