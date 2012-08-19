@@ -57,7 +57,7 @@ Under the hardwall boundaries the stripe of the extra cells references new cells
 
 There are many places in the OpenPixi application where we can take advantage of multi-core processors and use multi-threaded parallelization. Basically, in each of the four main simulation steps (push particles, interpolate to grid, solve fields and interpolate to particle) we iterate either over all the particles or over all the cells. These iterations can be done sequentially or in parallel using two and more threads. The design of the sequential and parallel iteration is shown in the diagram below
 
-[[/images/parallel.png|alt=Parallel and Sequential Iterators]]
+[[/images/true-parallel.png|alt=Parallel and Sequential Iterators]]
 
 Any code which needs to iterate over particles or cells can take advantage of the above iteration classes to gain a parallel implementation. The code only needs to implement the `ParticleAction` or `CellAction` interface which defines the operation the code wants to execute upon each Particle or Cell. Once that is done the code can simply call the `execute()` method of the iterator and pass the implemented action as parameter.
 
