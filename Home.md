@@ -15,3 +15,4 @@ TODO:
 - [[Design]]
 - [[Distributed Version Design]]
 - [[Future Plan]]
+- [[FAQ]]
