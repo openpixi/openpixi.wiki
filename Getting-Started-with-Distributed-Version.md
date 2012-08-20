@@ -56,9 +56,7 @@ If you would like to try the distributed version on your computer, you can do so
 
 ### B) How do I run the distributed version on a VSC cluster?
 
-Currently, you can only run distributed pixi on  VSC 1 cluster as the VSC 2 does not have the required Java 1.6 on its compute nodes.
-
-First of all, you will need to set maven and java home variables in your .bashrc file. You can set them for example as follows
+First of all, you will need to **set maven and java home variables** in your .bashrc file. You can set them for example as follows
 
 	# Verify the used paths on your own
 	export M2_HOME=/opt/sw/maven2
@@ -67,11 +65,7 @@ First of all, you will need to set maven and java home variables in your .bashrc
 	export JAVA_HOME=/usr/lib/jvm/java
 	export PATH=$JAVA_HOME/bin:$PATH
 
-For the variables to take effect you have to logout and login again.
-
-Secondly, one has to download pixi through `git clone git://github.com/openpixi/openpixi.git` and compile it in the command line (for example with the script `compile`).
-
-Finally, to run the application on the VSC cluster you have to first start the `ipl-server` script and afterwards run the following command from `openpixi/pixi` directory
+For the variables to take effect you have to logout and login again. Secondly, one has to **install IBIS** framework as describe in the [previous section](#compile). Then, one has to **download pixi** through `git clone git://github.com/openpixi/openpixi.git` and **compile it** in the command line (for example with the script `compile`). Finally, to run the application on the VSC cluster you have to first **start the `ipl-server`** script and afterwards run the following command from `openpixi/pixi` directory (on VSC 2 run `vsc2-run` with the same parameters)
 
 	./scripts/vsc-run <numOfHosts> <numOfProcesses>
 
@@ -92,7 +86,7 @@ The results are collected in files named `out.HOSTS.PROCESSES.JOB_ID.HOSTNAME.PR
 - `HOSTNAME` is the name of the computer on which the calculation took place
 - `PROCESS` distinguishes among the multiple processes we started at one computer
 
-If you want to run OpenPixi on a different cluster than VSC 1, you most probably need to slightly modify the variables used in scripts `vsc-run` and `vsc-distribute` to match the set up of the cluster in question (this also applies when you are only changing to VSC 2).
+If you want to run OpenPixi on a different cluster than VSC 1 or VSC 2, you  will most probably need to adjust the variables used in scripts `vsc-run` and `vsc-distribute` to match the set up of the cluster in question.
 
 ## <a name="test"/> How do I test the distributed version?
 
