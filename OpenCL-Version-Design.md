@@ -1,0 +1,1 @@
+The design of the OpenCL version is available at [this blog](http://alexpetcu-gsoc2013.blogspot.ro/).
