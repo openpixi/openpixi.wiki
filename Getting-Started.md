@@ -25,7 +25,7 @@ To contribute to OpenPixi,
 
 See also [How to GitHub: fork, branch, track, squash and pull request](https://gun.io/blog/how-to-github-fork-branch-and-pull-request/).
 
-### How should I set up my own for in SmartGit client?
+### How should I set up my own fork in SmartGit client?
 
 Instructions for the [SmartGit client](http://www.syntevo.com/smartgit).
 
