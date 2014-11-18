@@ -23,6 +23,8 @@ To contribute to OpenPixi,
 2. commit code to your personal fork,
 3. send us a [pull request](http://help.github.com/send-pull-requests/).
 
+See also [How to GitHub: fork, branch, track, squash and pull request](https://gun.io/blog/how-to-github-fork-branch-and-pull-request/).
+
 ### How should I set up my own for in SmartGit client?
 
 Instructions for the [SmartGit client](http://www.syntevo.com/smartgit).
