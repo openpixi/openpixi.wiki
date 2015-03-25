@@ -29,7 +29,7 @@ Except of the charge conserving algorithm there is an other method in the code c
 This component must be implemented according to the [FDTD method](https://en.wikipedia.org/wiki/Finite_difference_time_domain). Currently this component is not completely finished because the E and B fields are calculated at the same time and not in a leapfrog fashion.
 
 ###Interpolator (grid to particles)
-Here it is important that the same form factor is used as in the other interpolator component otherwise the particles will exihibit a self force. It is also important to take into account that the E and B fields are defined at different grid points and different times (this in not implemented at the moment!). A description of an interpolation scheme can be found in Verboncoeur (2005).
+Here it is important that the same form factor is used as in the other interpolator component otherwise the particles will exhibit a self force. It is also important to take into account that the E and B fields are defined at different grid points and different times (this in not implemented at the moment!). A description of an interpolation scheme can be found in Verboncoeur (2005).
 
 ###Further notes
 We use the [central difference method](https://en.wikipedia.org/wiki/Finite_difference#Higher-order_differences) throughout all calculations.
